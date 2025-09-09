@@ -45,6 +45,6 @@ export async function POST(request: NextRequest) {
         dashboardHostname: input.dashboardHostname,
       },
     });
-    return (await getRuntime()).cloudflare.status();
+    return (await getRuntime()).cloudflare.status(user.id);
   });
 }
