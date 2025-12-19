@@ -130,4 +130,3 @@ the TypeScript application lightweight and strictly typed.
 **Consequence:** Provider credentials are encrypted at rest with AES-256-GCM and never exposed.
 Endpoints are validated with strict SSRF protection. The operator can configure and switch
 between cloud and local models at runtime from the dashboard without code changes.
-

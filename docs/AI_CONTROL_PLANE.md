@@ -200,9 +200,7 @@ and nested objects reject additional fields. An illustrative plan is:
           "appId": "8df2aeba-b032-47ce-aea6-9d36c210740c",
           "name": "Production API"
         },
-        "resourceKeys": [
-          "app:8df2aeba-b032-47ce-aea6-9d36c210740c"
-        ],
+        "resourceKeys": ["app:8df2aeba-b032-47ce-aea6-9d36c210740c"],
         "dependsOn": [],
         "risk": "mutation",
         "expectedEffect": "The display name becomes Production API.",
@@ -291,10 +289,25 @@ version and validated input reach an implementation.
 The chat endpoint returns one of:
 
 ```ts
-{ type: "answer"; content: string }
-{ type: "request_input"; prompt: string; field: OrdinaryField }
-{ type: "request_secure_input"; prompt: string; field: SecureField }
-{ type: "plan"; content: string; plan: PersistedPlanRecord }
+{
+  type: "answer";
+  content: string;
+}
+{
+  type: "request_input";
+  prompt: string;
+  field: OrdinaryField;
+}
+{
+  type: "request_secure_input";
+  prompt: string;
+  field: SecureField;
+}
+{
+  type: "plan";
+  content: string;
+  plan: PersistedPlanRecord;
+}
 ```
 
 Approval returns an `AiRunRecord` containing run status and step records:
@@ -356,4 +369,3 @@ Nix Ship provides a unified provider-neutral AI interface across all workflows:
 - Approval and execution: `src/server/ai/plans/executor.ts`
 - Secure references: `src/server/ai/secrets.ts`
 - Compatibility probe: `src/server/ai/model-probe.ts`
-

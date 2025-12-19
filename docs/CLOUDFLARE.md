@@ -24,12 +24,12 @@ certificates.
 
 Create a custom token with:
 
-| Resource | Permission | Scope |
-| --- | --- | --- |
-| Account | Cloudflare Tunnel / Connector | Edit |
-| Zone | Zone | Read |
-| Zone | Zone | Edit |
-| Zone | DNS | Edit |
+| Resource | Permission                    | Scope |
+| -------- | ----------------------------- | ----- |
+| Account  | Cloudflare Tunnel / Connector | Edit  |
+| Zone     | Zone                          | Read  |
+| Zone     | Zone                          | Edit  |
+| Zone     | DNS                           | Edit  |
 
 Restrict the Account permission to the selected account. Zone permissions must
 cover all zones in that account when Nix Ship is expected to create missing
