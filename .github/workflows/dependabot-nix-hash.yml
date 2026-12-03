@@ -2,6 +2,7 @@ name: Refresh Dependabot Nix hash
 
 on:
   pull_request:
+    branches-ignore: ['prototype-*']
     types: [opened, reopened, synchronize]
 
 permissions:

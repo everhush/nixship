@@ -2,7 +2,10 @@ name: CI
 
 on:
   push:
+    branches-ignore: ['prototype-*']
+    tags: ['**']
   pull_request:
+    branches-ignore: ['prototype-*']
   workflow_dispatch:
 
 permissions:
