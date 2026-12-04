@@ -1,13 +1,16 @@
 # Nix Ship: Self-host applications on your own devices
 
-Deploy and manage web apps from a browser dashboard on hardware you control. Nix Ship is an open source self-hosted deployment platform for [Nix flake](https://nix.dev/concepts/flakes)
-applications. Connect a GitHub or Harbur repository, pick a flake output, and deploy.
-Nix Ship supervises the process, streams logs, assigns a stable LAN port, and
-optionally exposes it through Cloudflare Tunnel.
+Deploy and manage web applications on your own computer or server with Nix Ship. Connect a trusted GitHub or Harbur repository, select its Nix flake application and deploy from a dashboard. Track logs, switch healthy releases and share a local or public URL. An optional assistant helps you plan changes, while you retain approval.
 
-[Get started](#quick-start) · [Android app](https://github.com/everhush/nixship-android) · [Report an issue](https://github.com/everhush/nixship/issues)
+[Android version](https://github.com/everhush/nixship-android) · [Report an issue](https://github.com/everhush/nixship/issues)
 
-Use Nix Ship to host personal websites, internal tools or trusted web applications. Connect a repository, configure an application, watch its logs and manage releases without manually repeating the deployment steps. Only deploy trusted code. Nix is not a security sandbox.
+## Who is it for?
+
+- Developers who want to host personal projects without a separate managed deployment platform.
+- Small teams that want reproducible application releases, preview URLs and rollback control.
+- People running trusted applications on their own Linux, Mac or supported Android devices.
+
+Nix Ship is a deployment and management tool, not a sandbox for untrusted code. See Security below.
 
 ## Features
 
