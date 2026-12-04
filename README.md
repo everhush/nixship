@@ -1,9 +1,13 @@
-# Nix Ship
+# Nix Ship: Self-host applications on your own devices
 
-Self-hosted deployment platform for [Nix flake](https://nix.dev/concepts/flakes)
+Deploy and manage web apps from a browser dashboard on hardware you control. Nix Ship is an open source self-hosted deployment platform for [Nix flake](https://nix.dev/concepts/flakes)
 applications. Connect a GitHub or Harbur repository, pick a flake output, and deploy.
 Nix Ship supervises the process, streams logs, assigns a stable LAN port, and
 optionally exposes it through Cloudflare Tunnel.
+
+[Get started](#quick-start) · [Android app](https://github.com/everhush/nixship-android) · [Report an issue](https://github.com/everhush/nixship/issues)
+
+Use Nix Ship to host personal websites, internal tools or trusted web applications. Connect a repository, configure an application, watch its logs and manage releases without manually repeating the deployment steps. Only deploy trusted code. Nix is not a security sandbox.
 
 ## Features
 
@@ -50,14 +54,14 @@ immediately.
 
 ## Test if deployment works
 
-You can test deployment with [`https://github.com/imxade/kitsy`](https://github.com/imxade/kitsy), a public sample repository that already includes the required `flake.nix` and `flake.lock`.
+You can test deployment with [`https://github.com/everhush/kitsy`](https://github.com/everhush/kitsy), a public sample repository that already includes the required `flake.nix` and `flake.lock`.
 
 1. **Open the dashboard**: Navigate to the **Applications** page (`/apps`).
 2. **Open the import dialog**: Click **Import repository** (or **New application** if apps already exist).
 3. **Select Public URL**: In the modal under *Repository source*, click **Public URL**.
 4. **Enter repository details**:
    - **Application name**: `kitsy` (or your preferred name)
-   - **Public GitHub repository URL**: `https://github.com/imxade/kitsy`
+   - **Public GitHub repository URL**: `https://github.com/everhush/kitsy`
    - Keep default values for *Branch* (default branch), *Flake app output* (`default`), *Application type* (`Web application`), and *Health path* (`/`).
 5. **Deploy**: Click **Import and deploy**.
 6. **Wait for deployment**: Nix Ship clones the repository, evaluates the flake, executes `nix run`, and performs health checks. You can monitor live progress under the **Logs** tab on the application page.
@@ -105,17 +109,17 @@ schema. Mutation implementations are never model-callable.
 
 Plans are bound to a canonical SHA-256 hash, state snapshot, capability versions and
 the authenticated human. Approval reloads the persisted plan and starts deterministic
-Nix Ship code; deployment progress comes from real runtime events.
+Nix Ship code. Deployment progress comes from real runtime events.
 Sensitive/destructive plans require current-password re-authentication, and secure
-input plaintext never enters model context; the model sees only a scoped, expiring,
+input plaintext never enters model context. The model sees only a scoped, expiring,
 one-use opaque reference. See
 [`docs/AI_CONTROL_PLANE.md`](docs/AI_CONTROL_PLANE.md) for the exact model message,
 tool-call, plan, approval and execution-result formats.
 
 Public GitHub repositories are inspected first. Both `flake.nix` and `flake.lock`
-must be committed; otherwise the assistant provides a starter flake and exact
+must be committed. Otherwise, the assistant provides a starter flake and exact
 lock/hash instructions instead of proposing deployment. Models must pass the
-strict tool/plan compatibility probe before planning; failures remain answer-only.
+strict tool/plan compatibility probe before planning. Failures remain answer-only.
 
 Operators can configure any OpenAI-compatible provider (Ollama, Anthropic Claude,
 Google Gemini, OpenAI, Groq, Mistral, DeepSeek, or a LiteLLM Proxy) via the dashboard
@@ -129,7 +133,7 @@ PLATFORM_AI_API_KEY=... # optional for a trusted local endpoint
 
 Private external endpoints, including operator-run Ollama on loopback, additionally require
 `PLATFORM_AI_ALLOW_PRIVATE_NETWORK=true`. Plain HTTP is accepted only for an
-explicitly enabled private endpoint. Never paste credentials into chat; use the
+explicitly enabled private endpoint. Never paste credentials into chat. Use the
 masked secure-input card or provider management card.
 
 For a flake-pinned local Ollama development environment, use the optional AI shell:
@@ -177,4 +181,4 @@ Apache-2.0. Copyright 2026 Rituraj Basak. See `LICENSE`.
 
 ## GSoC 2027 prototype submissions
 
-Submit a pull request to the [`prototype-gsoc-2027` branch](https://github.com/everhush/nixship/tree/prototype-gsoc-2027/prototype), placing independent work under `PROTOTYPE/<GitHub username>/`. Submit one consolidated prototype covering the project scope. Start its PR title with `[PROTOTYPE]` (e.g. `[PROTOTYPE] your-github-username`). Include source, reproducible run/test instructions, a showcase video link and a live demo URL where applicable. Follow the [official rules](https://discord.com/channels/1576086775686893618/1576086775686893620) and the [project-specific evaluation](https://discord.com/channels/1576086775686893618/1576680686453268640). Do not submit prototypes against the default development branch.
+Submit a pull request to the [`prototype-gsoc-2027` branch](https://github.com/everhush/nixship/tree/prototype-gsoc-2027/PROTOTYPE), placing independent work under `PROTOTYPE/<GitHub username>/`. Submit one consolidated prototype covering the project scope. Start its PR title with `[PROTOTYPE]` (e.g. `[PROTOTYPE] your-github-username`). Include source, reproducible run/test instructions, a showcase video link and a live demo URL where applicable. Follow the [official rules](https://discord.com/channels/1576086775686893618/1576086775686893620) and the [project-specific evaluation](https://discord.com/channels/1576086775686893618/1576680686453268640). Do not submit prototypes against the default development branch.
