@@ -14,18 +14,17 @@ Nix Ship is a deployment and management tool, not a sandbox for untrusted code. 
 
 ## Features
 
-| Feature | Description |
-| :--- | :--- |
-| **GitHub auto-deploy** | Push to your production branch, Nix Ship redeploys the exact commit. Branch reconciliation catches missed webhooks. |
-| **Harbur merge deploys** | Poll durable merge events and deploy the exact digest-verified immutable snapshot. |
-| **LAN-first** | Every application gets a stable port reachable at `http://<device-ip>:<port>` with no external dependency. |
-| **Quick Tunnels** | Account-free temporary `trycloudflare.com` URLs for the dashboard and every active web deployment, shown only after the public edge reaches that deployment when `cloudflared` is available. |
-| **Release retention & promotion** | Retain a global number of active releases per project, preview each independently, and point a configured production domain at any healthy retained release without rebuilding it. |
-| **Persistent named tunnels** | Optional restricted Cloudflare API-token connection for custom domains, DNS management and multi-zone support. |
-| **Encrypted secrets** | Environment variables are encrypted at rest and never returned by APIs. Paste directly from a `.env` file. |
-| **Zero-downtime deploys** | The current healthy release stays routed until the candidate passes health checks. |
-| **Approval-gated AI assistant** | An optional OpenAI-compatible model can answer from live state and propose typed operations across applications, deployments, sources, Cloudflare, Harbur, settings and AI runtime management. Exact hash approval, RBAC, reauthentication, preconditions and deterministic verification remain outside the model. |
-
+| Feature                           | Description                                                                                                                                                                                                                                                                                                        |
+| :-------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **GitHub auto-deploy**            | Push to your production branch, Nix Ship redeploys the exact commit. Branch reconciliation catches missed webhooks.                                                                                                                                                                                                |
+| **Harbur merge deploys**          | Poll durable merge events and deploy the exact digest-verified immutable snapshot.                                                                                                                                                                                                                                 |
+| **LAN-first**                     | Every application gets a stable port reachable at `http://<device-ip>:<port>` with no external dependency.                                                                                                                                                                                                         |
+| **Quick Tunnels**                 | Account-free temporary `trycloudflare.com` URLs for the dashboard and every active web deployment, shown only after the public edge reaches that deployment when `cloudflared` is available.                                                                                                                       |
+| **Release retention & promotion** | Retain a global number of active releases per project, preview each independently, and point a configured production domain at any healthy retained release without rebuilding it.                                                                                                                                 |
+| **Persistent named tunnels**      | Optional restricted Cloudflare API-token connection for custom domains, DNS management and multi-zone support.                                                                                                                                                                                                     |
+| **Encrypted secrets**             | Environment variables are encrypted at rest and never returned by APIs. Paste directly from a `.env` file.                                                                                                                                                                                                         |
+| **Zero-downtime deploys**         | The current healthy release stays routed until the candidate passes health checks.                                                                                                                                                                                                                                 |
+| **Approval-gated AI assistant**   | An optional OpenAI-compatible model can answer from live state and propose typed operations across applications, deployments, sources, Cloudflare, Harbur, settings and AI runtime management. Exact hash approval, RBAC, reauthentication, preconditions and deterministic verification remain outside the model. |
 
 ## Quick start
 
@@ -61,11 +60,11 @@ You can test deployment with [`https://github.com/everhush/kitsy`](https://githu
 
 1. **Open the dashboard**: Navigate to the **Applications** page (`/apps`).
 2. **Open the import dialog**: Click **Import repository** (or **New application** if apps already exist).
-3. **Select Public URL**: In the modal under *Repository source*, click **Public URL**.
+3. **Select Public URL**: In the modal under _Repository source_, click **Public URL**.
 4. **Enter repository details**:
    - **Application name**: `kitsy` (or your preferred name)
    - **Public GitHub repository URL**: `https://github.com/everhush/kitsy`
-   - Keep default values for *Branch* (default branch), *Flake app output* (`default`), *Application type* (`Web application`), and *Health path* (`/`).
+   - Keep default values for _Branch_ (default branch), _Flake app output_ (`default`), _Application type_ (`Web application`), and _Health path_ (`/`).
 5. **Deploy**: Click **Import and deploy**.
 6. **Wait for deployment**: Nix Ship clones the repository, evaluates the flake, executes `nix run`, and performs health checks. You can monitor live progress under the **Logs** tab on the application page.
 7. **Verify access links**: Once deployment state turns active and healthy, access links will appear on the application card and detail view:
