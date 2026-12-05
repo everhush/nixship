@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       issue_number:
-        description: 'Open issue number to receive the forum link'
+        description: "Open issue number to receive the forum link"
         required: true
         type: number
 
