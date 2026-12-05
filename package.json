@@ -42,9 +42,9 @@
     "nix:refresh-pnpm-hash": "node scripts/refresh-pnpm-deps-hash.ts"
   },
   "dependencies": {
-    "@ai-sdk/openai-compatible": "3.0.97",
-    "@ai-sdk/react": "4.0.191",
-    "ai": "7.0.186",
+    "@ai-sdk/openai-compatible": "3.0.98",
+    "@ai-sdk/react": "4.0.192",
+    "ai": "7.0.187",
     "better-sqlite3": "13.2.0",
     "jszip": "3.10.2",
     "next": "16.4.6",
@@ -55,7 +55,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.9",
-    "@playwright/test": "1.65.1",
+    "@playwright/test": "1.65.2",
     "@tailwindcss/postcss": "4.3.5",
     "@types/better-sqlite3": "9.6.0",
     "@types/node": "26.6.11",
