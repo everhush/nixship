@@ -8,16 +8,16 @@ on:
   # PR events use trusted base-repository workflow code, never checkout or execute the head.
   # GitHub Actions event policy must allow pull_request_target for immediate triggering.
   pull_request_target:
-    branches: ['prototype-*']
+    branches: ["prototype-*"]
     types: [opened, synchronize, reopened, ready_for_review, edited, closed]
   workflow_dispatch:
   issue_comment:
     types: [created, edited]
   schedule:
-    - cron: '*/10 * * * *'
+    - cron: "*/10 * * * *"
   push:
     branches: [main, master]
-    paths: ['.github/workflows/prototype-auto-merge.yml']
+    paths: [".github/workflows/prototype-auto-merge.yml"]
 
 permissions: {}
 
