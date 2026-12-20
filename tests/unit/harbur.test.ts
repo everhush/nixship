@@ -43,7 +43,9 @@ describe("Harbur integration", () => {
       harburSnapshotDownloadPath("owner", "repo", revision),
       "https://harbur.example",
     );
-    expect(first.pathname).toBe(`/api/integrations/v1/repositories/owner/repo/snapshots/${revision}`);
+    expect(first.pathname).toBe(
+      `/api/integrations/v1/repositories/owner/repo/snapshots/${revision}`,
+    );
     expect(second.pathname).toBe(first.pathname);
     expect(second.searchParams.get("download")).not.toBe(first.searchParams.get("download"));
   });

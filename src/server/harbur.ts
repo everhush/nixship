@@ -252,7 +252,11 @@ export function validateHarburEventPage(page: HarburEventPage, after: number) {
 
 // Harbur's archive redirects can outlive the temporary download link in intermediary caches.
 // Request a fresh link without changing the exact revision or its digest verification.
-export function harburSnapshotDownloadPath(owner: string, repositoryName: string, revision: string) {
+export function harburSnapshotDownloadPath(
+  owner: string,
+  repositoryName: string,
+  revision: string,
+) {
   return `/api/integrations/v1/repositories/${encodeURIComponent(owner)}/${encodeURIComponent(
     repositoryName,
   )}/snapshots/${revision}?download=${crypto.randomUUID()}`;
