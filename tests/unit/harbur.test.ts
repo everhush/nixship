@@ -6,6 +6,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import {
   extractHarburArchive,
   harburEventPageSchema,
+  harburSnapshotDownloadPath,
   isPrivateIpAddress,
   validateHarburEventPage,
   validateZipCentralDirectory,
@@ -30,6 +31,23 @@ describe("Harbur integration", () => {
     expect(isPrivateIpAddress("fd00::1")).toBe(true);
     expect(isPrivateIpAddress("8.8.8.8")).toBe(false);
     expect(isPrivateIpAddress("2606:4700:4700::1111")).toBe(false);
+  });
+
+  it("requests fresh snapshot links for the same exact revision", () => {
+    const revision = "a".repeat(64);
+    const first = new URL(
+      harburSnapshotDownloadPath("owner", "repo", revision),
+      "https://harbur.example",
+    );
+    const second = new URL(
+      harburSnapshotDownloadPath("owner", "repo", revision),
+      "https://harbur.example",
+    );
+    expect(first.pathname).toBe(
+      `/api/integrations/v1/repositories/owner/repo/snapshots/${revision}`,
+    );
+    expect(second.pathname).toBe(first.pathname);
+    expect(second.searchParams.get("download")).not.toBe(first.searchParams.get("download"));
   });
 
   it("validates monotonic exact-revision event pages", () => {

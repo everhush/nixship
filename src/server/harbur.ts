@@ -250,6 +250,18 @@ export function validateHarburEventPage(page: HarburEventPage, after: number) {
   return page;
 }
 
+// Harbur's archive redirects can outlive the temporary download link in intermediary caches.
+// Request a fresh link without changing the exact revision or its digest verification.
+export function harburSnapshotDownloadPath(
+  owner: string,
+  repositoryName: string,
+  revision: string,
+) {
+  return `/api/integrations/v1/repositories/${encodeURIComponent(owner)}/${encodeURIComponent(
+    repositoryName,
+  )}/snapshots/${revision}?download=${crypto.randomUUID()}`;
+}
+
 export async function prepareHarburRelease(
   app: AppRow,
   deploymentId: string,
@@ -268,9 +280,7 @@ export async function prepareHarburRelease(
     throw new Error("Harbur repository identifier is invalid");
   }
   const connection = getHarburConnection(app.source_connection_id);
-  const endpoint = `/api/integrations/v1/repositories/${encodeURIComponent(owner)}/${encodeURIComponent(
-    repositoryName,
-  )}/snapshots/${revision}`;
+  const endpoint = harburSnapshotDownloadPath(owner, repositoryName, revision);
   let response = await harburFetch(connection, endpoint, true, signal, "manual");
   if ([301, 302, 303, 307, 308].includes(response.status)) {
     const location = response.headers.get("location");
